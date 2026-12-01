@@ -1,5 +1,10 @@
 {
   "gki-android12-5.10": {
+    "v2.4.0": {
+      "ref": "6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
+      "commit": "6205b1e5c24710b3b07505a2e6984dbba7dcf6a6",
+      "notes": "Latest gki-android12-5.10 commit (2026-11-28); susfs.h reports v2.4.0, matching pershoot/KernelSU-Next@dev-susfs."
+    },
     "v2.2.0": {
       "ref": "4003ecf2d01c6d13fa8edf6c4f2607365738dc3d",
       "commit": "4003ecf2d01c6d13fa8edf6c4f2607365738dc3d",

@@ -16,7 +16,7 @@
 <p>
   <a href="https://github.com/mohdakil2426/marble-kernel-builder/actions"><img src="https://img.shields.io/badge/GitHub_Actions-CI_builder-2088FF?style=for-the-badge&logo=githubactions&logoColor=white" alt="CI" /></a>
   <a href="https://github.com/mohdakil2426/marble-kernel-builder"><img src="https://img.shields.io/badge/device-Poco_F5_·_RN12_Turbo-EF5350?style=for-the-badge&logo=xiaomi&logoColor=white" alt="Device" /></a>
-  <a href="https://gitlab.com/simonpunk/susfs4ksu"><img src="https://img.shields.io/badge/SUSFS-v2.2.0-FF6D00?style=for-the-badge&logo=gitlab&logoColor=white" alt="SUSFS" /></a>
+  <a href="https://gitlab.com/simonpunk/susfs4ksu"><img src="https://img.shields.io/badge/SUSFS-v2.4.0-FF6D00?style=for-the-badge&logo=gitlab&logoColor=white" alt="SUSFS" /></a>
 </p>
 
 <p>
@@ -77,7 +77,7 @@ Root managers and SUSFS are applied **inside the runner's temp workspace** and t
 |:---:|---|
 | 🧬 | **5 kernel sources** — one dropdown: Melt (HyperOS), LineageOS, Evolution-X, aosp-pablo, pa-gr |
 | 🔑 | **4 root managers + baseline** — KernelSU, KernelSU-Next, SukiSU Ultra, ReSukiSU, or clean no-root |
-| 🛡️ | **Optional SUSFS** — pinned `v2.2.0` / `v2.1.0` presets, or a custom ref |
+| 🛡️ | **Optional SUSFS** — `latest` or pinned `v2.4.0` / `v2.2.0` / `v2.1.0` presets, or a custom ref |
 | ⚙️ | **Selectable LTO** — `none` · `thin` (default) · `full`, hardened for free runners |
 | 📦 | **AnyKernel3 ZIPs** — codename verification + automatic boot backup before flashing |
 | 🚀 | **Parallel matrix builds** — build every manager at once, one combined summary |
@@ -195,6 +195,7 @@ Kernel branch `gki-android12-5.10`, from [`simonpunk/susfs4ksu`](https://gitlab.
 | Preset | Target | Description |
 |---|---|---|
 | `latest` *(default)* | `gki-android12-5.10` branch HEAD | Dynamically tracks newest upstream commits and version from `susfs.h` |
+| `v2.4.0` | `6205b1e5c24710b3b07505a2e6984dbba7dcf6a6` | Pinned latest commit (matches `pershoot/KernelSU-Next@dev-susfs`) |
 | `v2.2.0` | `4003ecf2d01c6d13fa8edf6c4f2607365738dc3d` | Pinned stable commit (Marble CI-proven) |
 | `v2.1.0` | `86114db0c49f20fa7857b8b559f3ab87cbc2d00d` | Legacy pinned commit (WildKernels GKI r4 pin) |
 | `custom` | User `susfs_ref` input | Custom branch, tag, or commit SHA |
@@ -263,13 +264,14 @@ flowchart LR
 | `build_source_pa_gr` | `false` | Source: pa-gr (LOS ROMs) |
 | `build_source_all` | `false` | Build ALL 5 kernel sources at once |
 | `source_ref` | *(empty)* | Override branch/tag/commit (empty = preset defaults) |
+| `manager_ref` | *(empty)* | Override manager branch/tag/commit (empty = preset default; e.g. `v3.4.2` for non-SUSFS KSUN) |
 | `build_none` | `false` | Baseline no-root kernel |
 | `build_kernelsu` | `false` | KernelSU (no SUSFS) |
 | `build_kernelsu_next` | `false` | KernelSU-Next |
 | `build_sukisu_ultra` | `false` | SukiSU Ultra |
 | `build_resukisu` | `false` | ReSukiSU |
 | `enable_susfs` | `false` | Applies to KSU-Next, SukiSU Ultra, ReSukiSU |
-| `susfs_version` | `latest` | `latest` · `v2.2.0` · `v2.1.0` · `custom` |
+| `susfs_version` | `latest` | `latest` · `v2.4.0` · `v2.2.0` · `v2.1.0` · `custom` |
 | `susfs_ref` | *(empty)* | Branch/tag/commit — only with `custom` |
 | `toolchain` | **`auto`** | `auto` picks the preset's recommendation · or force `android-r416183b` / `llvm-22.1.8` |
 | `lto` | `thin` | `none` · `thin` · `full` |
@@ -406,10 +408,11 @@ Every moving input is pinned and recorded. Full table: [`docs/versions.md`](docs
 | **Android Clang** | `clang-r416183b` @ `6e3223f76384455acde43affde3df0ea9df66c0d` |
 | **LLVM** | `22.1.8`, SHA-256 `df0e1ecf16caf3489a272a5eea4eec9b0d82878f6477fa309504f918a0006384` |
 | **AnyKernel3** | `dca9dc370838d919d56c1f59ec78b27a14a72c68` |
+| **SUSFS `v2.4.0`** | `6205b1e5c24710b3b07505a2e6984dbba7dcf6a6` |
 | **SUSFS `v2.2.0`** | `4003ecf2d01c6d13fa8edf6c4f2607365738dc3d` |
 | **SUSFS `v2.1.0`** | `86114db0c49f20fa7857b8b559f3ab87cbc2d00d` |
 | **KernelSU** | `tiann/KernelSU@main` |
-| **KernelSU-Next** | official `@dev` · SUSFS `pershoot@dev-susfs` |
+| **KernelSU-Next** | official `@dev` (`v3.4.2+`) · SUSFS `pershoot@dev-susfs` |
 | **SukiSU Ultra** | `@main` · SUSFS `@builtin` |
 | **ReSukiSU** | `ReSukiSU@main` |
 

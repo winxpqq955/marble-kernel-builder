@@ -104,4 +104,23 @@ if ! grep -q 'manager-setup.sh "${manager_commit}"' scripts/patch-manager.sh; th
   fail "manager setup is not pinned to the resolved official commit"
 fi
 
+SOURCE_REPO=owner/repo \
+SOURCE_REF=main \
+MANAGER=kernelsu-next \
+MANAGER_REF=v3.4.2 \
+ENABLE_SUSFS=false \
+bash scripts/validate-inputs.sh >/dev/null
+
+SOURCE_REPO=owner/repo \
+SOURCE_REF=main \
+MANAGER=kernelsu-next \
+ENABLE_SUSFS=true \
+SUSFS_VERSION=v2.4.0 \
+bash scripts/validate-inputs.sh >/dev/null
+
+if SOURCE_REPO=owner/repo SOURCE_REF=main MANAGER=kernelsu-next MANAGER_REF='v3.4.2;id' ENABLE_SUSFS=false \
+   bash scripts/validate-inputs.sh >/dev/null 2>&1; then
+  fail "validation accepted invalid characters in MANAGER_REF"
+fi
+
 echo "Manager source policy tests passed"

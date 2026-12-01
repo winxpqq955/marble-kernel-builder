@@ -65,14 +65,19 @@ if [[ -z "${SOURCE_REF}" || ! "${SOURCE_REF}" =~ ^[A-Za-z0-9._/-]+$ ]]; then
   exit 1
 fi
 
+if [[ -n "${MANAGER_REF}" && ! "${MANAGER_REF}" =~ ^[A-Za-z0-9._/-]+$ ]]; then
+  echo "::error::MANAGER_REF contains invalid characters: ${MANAGER_REF}"
+  exit 1
+fi
+
 if [[ "${ENABLE_SUSFS}" == "true" && "${MANAGER}" == "none" ]]; then
   echo "::error::SUSFS requires a manager. Choose kernelsu, kernelsu-next, sukisu-ultra, resukisu, or custom."
   exit 1
 fi
 
 case "${SUSFS_VERSION}" in
-  latest|v2.2.0|v2.1.0|custom) ;;
-  *) echo "::error::SUSFS_VERSION must be latest, v2.2.0, v2.1.0, or custom, got ${SUSFS_VERSION}"; exit 1 ;;
+  latest|v2.4.0|v2.2.0|v2.1.0|custom) ;;
+  *) echo "::error::SUSFS_VERSION must be latest, v2.4.0, v2.2.0, v2.1.0, or custom, got ${SUSFS_VERSION}"; exit 1 ;;
 esac
 
 if [[ "${ENABLE_SUSFS}" == "true" ]]; then

@@ -71,6 +71,7 @@ on:
         default: latest
         options:
           - latest
+          - v2.4.0
           - v2.2.0
           - v2.1.0
           - custom
@@ -80,6 +81,10 @@ on:
         default: ""
       source_ref:
         description: "Override branch/tag/commit (empty = preset default)"
+        required: false
+        default: ""
+      manager_ref:
+        description: "Override manager branch/tag/commit (empty = preset default; e.g. v3.4.2 for non-SUSFS KSUN)"
         required: false
         default: ""
       build_scope:
@@ -184,7 +189,7 @@ jobs:
       kernel_source: ${{ matrix.kernel_source }}
       source_ref: ${{ inputs.source_ref }}
       manager: ${{ matrix.manager }}
-      manager_ref: ""
+      manager_ref: ${{ inputs.manager_ref }}
       enable_susfs: ${{ fromJSON(matrix.enable_susfs) }}
       susfs_version: ${{ inputs.susfs_version }}
       susfs_kernel_branch: gki-android12-5.10

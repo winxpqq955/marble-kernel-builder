@@ -24,7 +24,7 @@
     "susfs_ref": "dev-susfs",
     "setup_path": "kernel/setup.sh",
     "status": "official-default-forked-susfs",
-    "notes": "Official dev branch for non-SUSFS builds. SUSFS builds use pershoot/KernelSU-Next@dev-susfs, a fork branch based on official dev with SUSFS integration."
+    "notes": "Official dev branch (v3.4.2+) for non-SUSFS builds (override manager_ref e.g. v3.4.2 if needed). SUSFS builds use pershoot/KernelSU-Next@dev-susfs (v3.4.2+ with SUSFS v2.4.0)."
   },
   "sukisu-ultra": {
     "display": "SukiSU Ultra",
