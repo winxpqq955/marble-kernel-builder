@@ -24,6 +24,10 @@ on:
       enable_susfs:
         required: true
         type: boolean
+      enable_bbr:
+        required: false
+        type: boolean
+        default: true
       susfs_version:
         required: true
         type: string
@@ -81,6 +85,7 @@ jobs:
       MANAGER: ${{ inputs.manager }}
       MANAGER_REF: ${{ inputs.manager_ref }}
       ENABLE_SUSFS: ${{ inputs.enable_susfs }}
+      ENABLE_BBR: ${{ inputs.enable_bbr }}
       SUSFS_VERSION: ${{ inputs.susfs_version }}
       SUSFS_KERNEL_BRANCH: ${{ inputs.susfs_kernel_branch }}
       SUSFS_REF: ${{ inputs.susfs_ref }}
@@ -104,7 +109,7 @@ jobs:
         if: ${{ inputs.run_policy_tests }}
         run: |
           for test_script in tests/test-*.sh; do
-            env -u SOURCE_REPO -u SOURCE_REF -u KERNEL_SOURCE -u MANAGER -u MANAGER_REF -u ENABLE_SUSFS \
+            env -u SOURCE_REPO -u SOURCE_REF -u KERNEL_SOURCE -u MANAGER -u MANAGER_REF -u ENABLE_SUSFS -u ENABLE_BBR \
               -u SUSFS_VERSION -u SUSFS_KERNEL_BRANCH -u SUSFS_REF -u SUSFS_EXPECTED_VERSION \
               bash "${test_script}"
           done
@@ -293,7 +298,7 @@ jobs:
           kernel_prefix="${base}-${kernel_id}"
           source_prefix="${kernel_prefix}-${source_commit}"
           manager_prefix="${source_prefix}-${MANAGER}"
-          key="${manager_prefix}-${manager_commit:-none}-${susfs_commit:-none}-${BUILD_SCOPE}-${config_hash}"
+          key="${manager_prefix}-${manager_commit:-none}-${susfs_commit:-none}-${BUILD_SCOPE}-bbr${ENABLE_BBR:-true}-${config_hash}"
           {
             echo "key=${key}"
             echo "base=${base}"
@@ -371,6 +376,7 @@ jobs:
             echo "toolchain=${TOOLCHAIN}"
             echo "toolchain_digest=${ACTIVE_TOOLCHAIN_DIGEST}"
             echo "lto=${LTO:-thin}"
+            echo "enable_bbr=${ENABLE_BBR:-true}"
             echo "package_family=${PACKAGE_FAMILY:-}"
             echo "quality_channel=${QUALITY_CHANNEL:-experimental}"
             if [[ "${KERNEL_SOURCE:-melt}" == "melt" ]]; then

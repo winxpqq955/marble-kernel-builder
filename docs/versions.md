@@ -5,7 +5,7 @@ Last updated: **2026-12-01** (SUSFS `v2.4.0` pin + KernelSU-Next `v3.4.2+` / `ma
 | Component | Repo | Default Ref | Version / Commit |
 |---|---|---|---|
 | Kernel source (`melt`) | `mohdakil2426/android_kernel_xiaomi_marble` | `melt-rebase` | HyperOS / Melt marble source (`marble_defconfig`) |
-| Kernel source (`lineageos`) | `LineageOS/android_kernel_xiaomi_sm8450` | `lineage-23.2` | LOS GKI fragments (`gki_defconfig` + marble vendor configs) |
+| Kernel source (`lineageos`) | `LineageOS/android_kernel_xiaomi_sm8450` | `lineage-24.0` | LOS GKI fragments (`gki_defconfig` + marble vendor configs) |
 | Kernel source (`evolution-x`) | `Evolution-X-Devices/kernel_xiaomi_sm8450` | `cnb` | LOS-family GKI fragments for Evolution X / custom LOS |
 | Kernel source (`aosp-pablo`) | `aosp-pablo/android_kernel_xiaomi_sm8450` | `16` | LOS-family GKI fragments (GitHub org aosp-pablo) |
 | Kernel source (`pa-gr`) | `pa-gr/android_kernel_xiaomi_sm8450` | `vauxite` | LOS-family GKI fragments; default branch may ship in-tree KernelSU |

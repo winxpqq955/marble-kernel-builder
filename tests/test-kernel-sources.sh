@@ -35,7 +35,7 @@ assert_contains "${out}" "KERNEL_SOURCE_AUTHOR=Melt"
 
 # LOS multi-fragment presets
 for preset_repo in \
-  "lineageos|LineageOS/android_kernel_xiaomi_sm8450|lineage-23.2|LineageOS" \
+  "lineageos|LineageOS/android_kernel_xiaomi_sm8450|lineage-24.0|LineageOS" \
   "evolution-x|Evolution-X-Devices/kernel_xiaomi_sm8450|cnb|Evolution-X" \
   "aosp-pablo|aosp-pablo/android_kernel_xiaomi_sm8450|16|aosp-pablo" \
   "pa-gr|pa-gr/android_kernel_xiaomi_sm8450|vauxite|pa-gr"

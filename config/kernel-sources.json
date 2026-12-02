@@ -15,7 +15,7 @@
     "display": "LineageOS",
     "author": "LineageOS",
     "repo": "LineageOS/android_kernel_xiaomi_sm8450",
-    "default_ref": "lineage-23.2",
+    "default_ref": "lineage-24.0",
     "rom_label": "LineageOS",
     "rom_family": "los",
     "rom_support": "LineageOS and LOS-based custom ROMs only",

@@ -3,6 +3,7 @@ set -euo pipefail
 
 MANAGER="${MANAGER:-none}"
 ENABLE_SUSFS="${ENABLE_SUSFS:-false}"
+ENABLE_BBR="${ENABLE_BBR:-true}"
 BUILD_SCOPE="${BUILD_SCOPE:-image-only}"
 SOURCE_REPO="${SOURCE_REPO:-}"
 SOURCE_REF="${SOURCE_REF:-}"
@@ -33,6 +34,11 @@ fi
 case "${ENABLE_SUSFS}" in
   true|false) ;;
   *) echo "::error::ENABLE_SUSFS must be true or false, got ${ENABLE_SUSFS}"; exit 1 ;;
+esac
+
+case "${ENABLE_BBR}" in
+  true|false) ;;
+  *) echo "::error::ENABLE_BBR must be true or false, got ${ENABLE_BBR}"; exit 1 ;;
 esac
 
 case "${BUILD_SCOPE}" in

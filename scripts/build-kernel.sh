@@ -7,6 +7,7 @@ KERNEL_DIR="${KERNEL_DIR:-kernel-source}"
 BUILD_SCOPE="${BUILD_SCOPE:-image-only}"
 MANAGER="${MANAGER:-none}"
 ENABLE_SUSFS="${ENABLE_SUSFS:-false}"
+ENABLE_BBR="${ENABLE_BBR:-true}"
 JOBS="${JOBS:-$(nproc)}"
 USE_CCACHE="${USE_CCACHE:-true}"
 TOOLCHAIN="${TOOLCHAIN:-android-r416183b}"
@@ -135,6 +136,29 @@ case "${LTO}" in
     ;;
 esac
 
+if [[ "${ENABLE_BBR}" == "true" ]]; then
+  echo "Applying network optimization: TCP BBR + FQ default qdisc" | tee -a "${RELEASE_DIR}/build.log"
+  scripts/config --file "${OUT_DIR}/.config" \
+    -e TCP_CONG_ADVANCED \
+    -e TCP_CONG_CUBIC \
+    -e TCP_CONG_BBR \
+    -d DEFAULT_CUBIC \
+    -d DEFAULT_RENO \
+    -d DEFAULT_BIC \
+    -d DEFAULT_HTCP \
+    -d DEFAULT_WESTWOOD \
+    -e DEFAULT_BBR \
+    -e NET_SCHED \
+    -e NET_SCH_FQ \
+    -e NET_SCH_DEFAULT \
+    -d DEFAULT_PFIFO_FAST \
+    -d DEFAULT_FQ_CODEL \
+    -d DEFAULT_CODEL \
+    -d DEFAULT_FQ_PIE \
+    -d DEFAULT_SFQ \
+    -e DEFAULT_FQ
+fi
+
 make O="${OUT_DIR}" ARCH="${ARCH}" LLVM=1 LLVM_IAS=1 CC="${CC}" olddefconfig 2>&1 | tee -a "${RELEASE_DIR}/build.log"
 
 if [[ "${MANAGER}" != "none" ]] && ! grep -q '^CONFIG_KSU=y$' "${OUT_DIR}/.config"; then
@@ -144,6 +168,21 @@ fi
 if [[ "${ENABLE_SUSFS}" == "true" ]] && ! grep -q '^CONFIG_KSU_SUSFS=y$' "${OUT_DIR}/.config"; then
   echo "::error::CONFIG_KSU_SUSFS is not enabled in the final kernel config"
   exit 1
+fi
+if [[ "${ENABLE_BBR}" == "true" ]]; then
+  for expected_cfg in \
+    '^CONFIG_TCP_CONG_BBR=y$' \
+    '^CONFIG_DEFAULT_BBR=y$' \
+    '^CONFIG_DEFAULT_TCP_CONG="bbr"$' \
+    '^CONFIG_NET_SCH_FQ=y$' \
+    '^CONFIG_DEFAULT_FQ=y$' \
+    '^CONFIG_DEFAULT_NET_SCH="fq"$'
+  do
+    if ! grep -q "${expected_cfg}" "${OUT_DIR}/.config"; then
+      echo "::error::Expected BBR/FQ config missing in final kernel config: ${expected_cfg}"
+      exit 1
+    fi
+  done
 fi
 
 targets=(Image)

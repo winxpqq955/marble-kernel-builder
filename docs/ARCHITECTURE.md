@@ -360,7 +360,7 @@ Strategy: `fail-fast: false` so one manager failure does not cancel siblings.
 | ID | Display | Repo | Default ref | Defconfig mode | ROM family |
 |----|---------|------|-------------|----------------|------------|
 | `melt` | Melt | `mohdakil2426/android_kernel_xiaomi_marble` | `melt-rebase` | `single` → `marble_defconfig` | HyperOS |
-| `lineageos` | LineageOS | `LineageOS/android_kernel_xiaomi_sm8450` | `lineage-23.2` | `gki_fragments` | LOS |
+| `lineageos` | LineageOS | `LineageOS/android_kernel_xiaomi_sm8450` | `lineage-24.0` | `gki_fragments` | LOS |
 | `evolution-x` | Evolution-X | `Evolution-X-Devices/kernel_xiaomi_sm8450` | `cnb` | `gki_fragments` | LOS |
 | `aosp-pablo` | aosp-pablo | `aosp-pablo/android_kernel_xiaomi_sm8450` | `16` | `gki_fragments` | LOS |
 | `pa-gr` | pa-gr | `pa-gr/android_kernel_xiaomi_sm8450` | `vauxite` | `gki_fragments` | LOS |

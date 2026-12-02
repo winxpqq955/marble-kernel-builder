@@ -61,6 +61,10 @@ on:
         default: false
 
       # ── Configuration & Features ──
+      enable_bbr:
+        description: "Enable TCP BBR congestion control + FQ default qdisc"
+        type: boolean
+        default: true
       enable_susfs:
         description: "Enable SUSFS (applies to KSUNext, SukiSU Ultra, ReSukiSU)"
         type: boolean
@@ -150,7 +154,7 @@ jobs:
             tests/test-matrix-generator.sh \
             tests/test-susfs-presets.sh
           do
-            env -u SOURCE_REPO -u SOURCE_REF -u MANAGER -u MANAGER_REF -u ENABLE_SUSFS \
+            env -u SOURCE_REPO -u SOURCE_REF -u MANAGER -u MANAGER_REF -u ENABLE_SUSFS -u ENABLE_BBR \
               -u SUSFS_VERSION -u SUSFS_KERNEL_BRANCH -u SUSFS_REF -u SUSFS_EXPECTED_VERSION \
               bash "${test_script}"
           done
@@ -191,6 +195,7 @@ jobs:
       manager: ${{ matrix.manager }}
       manager_ref: ${{ inputs.manager_ref }}
       enable_susfs: ${{ fromJSON(matrix.enable_susfs) }}
+      enable_bbr: ${{ inputs.enable_bbr }}
       susfs_version: ${{ inputs.susfs_version }}
       susfs_kernel_branch: gki-android12-5.10
       susfs_ref: ${{ inputs.susfs_ref }}
